@@ -235,6 +235,13 @@ export const en: LocaleContent = {
       "I get bored fast with doing the same thing twice, so this is the stuff I'm actually messing with this month — not a highlight reel, just the current obsession.",
     entries: [
       {
+        date: 'Dec 2026',
+        title: 'FinanceOS — required email confirmation, and a real "delete my account"',
+        summary:
+          "Closed the last gap in FinanceOS auth: email confirmation is now mandatory before login, plus a proper forgot-password/reset-password flow (previously there was no way back in if you forgot your password). Also shipped real account deletion — not a soft flag, a reauthenticated permanent delete that fires a confirmation email through pg_net and Supabase Vault so you get a paper trail even after the account is gone. Email templates switched from inline SVG icons to PNGs after finding Outlook silently drops inline SVG, and a profile page layout bug (columns unbalanced after adding the new fields) got fixed in the same pass. SMTP runs on Resend's sandbox domain for now, which only delivers to the one email registered on the Resend account — a real sending domain is the next unblock.",
+        project: 'finance-os',
+      },
+      {
         date: 'Nov 2026',
         title: 'FinanceOS — shipped the landing page, then broke it on refresh',
         summary:
