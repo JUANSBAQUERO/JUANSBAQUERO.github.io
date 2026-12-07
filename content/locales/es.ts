@@ -237,6 +237,13 @@ export const es: LocaleContent = {
       'Me aburro rápido de hacer lo mismo dos veces, así que esto es en lo que estoy metido este mes de verdad — no un highlight reel, solo la obsesión actual.',
     entries: [
       {
+        date: 'Dec 2026',
+        title: 'FinanceOS — confirmación de correo obligatoria y un "eliminar mi cuenta" de verdad',
+        summary:
+          'Cerré el último hueco de auth en FinanceOS: ahora la confirmación de correo es obligatoria antes de poder iniciar sesión, más un flujo real de olvidé/recuperar contraseña (antes no había forma de volver a entrar si se te olvidaba). También lancé el borrado real de cuenta — no una bandera suave, sino un borrado permanente con reautenticación que dispara un correo de confirmación vía pg_net y Supabase Vault, para dejar rastro incluso después de que la cuenta ya no existe. Las plantillas de correo pasaron de íconos SVG inline a PNG tras descubrir que Outlook descarta el SVG inline en silencio, y de paso se arregló un bug de layout en el perfil (columnas desbalanceadas al agregar los campos nuevos). El SMTP corre en el dominio sandbox de Resend por ahora, que solo entrega al único correo registrado en la cuenta de Resend — un dominio propio de envío es el próximo paso.',
+        project: 'finance-os',
+      },
+      {
         date: 'Nov 2026',
         title: 'FinanceOS — lancé la landing, y después la rompí al refrescar',
         summary:
