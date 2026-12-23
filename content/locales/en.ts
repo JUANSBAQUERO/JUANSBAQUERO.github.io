@@ -236,6 +236,13 @@ export const en: LocaleContent = {
     entries: [
       {
         date: 'Dec 2026',
+        title: 'Stack Rush — progressive difficulty, background distractions, and a wood-and-toy redesign',
+        summary:
+          "Merged two features for Stack Rush in the same week. First: progressive difficulty — lateral wind and variable block width that scale with level through a single pure buildDifficultyModifiers function, plus three rotating background distractions (circles, stripes, particles) with a camera tilt. Testing the real APK caught a real bug: the tilt was rotating the whole screen, HUD included, instead of just the background — fixed by moving useCameraTilt out of GameScreen and into DistractionBackground so only that layer moves. Second, separately: reworked the whole visual identity into an organic wood-and-toy design system with Fredoka/Nunito typography, replacing the generic default look.",
+        project: 'stack-rush',
+      },
+      {
+        date: 'Dec 2026',
         title: 'FinanceOS — required email confirmation, and a real "delete my account"',
         summary:
           "Closed the last gap in FinanceOS auth: email confirmation is now mandatory before login, plus a proper forgot-password/reset-password flow (previously there was no way back in if you forgot your password). Also shipped real account deletion — not a soft flag, a reauthenticated permanent delete that fires a confirmation email through pg_net and Supabase Vault so you get a paper trail even after the account is gone. Email templates switched from inline SVG icons to PNGs after finding Outlook silently drops inline SVG, and a profile page layout bug (columns unbalanced after adding the new fields) got fixed in the same pass. SMTP runs on Resend's sandbox domain for now, which only delivers to the one email registered on the Resend account — a real sending domain is the next unblock.",

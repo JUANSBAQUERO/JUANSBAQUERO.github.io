@@ -238,6 +238,13 @@ export const es: LocaleContent = {
     entries: [
       {
         date: 'Dec 2026',
+        title: 'Stack Rush — dificultad progresiva, distracciones de fondo y un rediseño de madera y juguete',
+        summary:
+          'Mergeé dos features de Stack Rush en la misma semana. La primera: dificultad progresiva — viento lateral y ancho de bloque variable que escalan con el nivel a través de una sola función pura buildDifficultyModifiers, más tres variantes de fondo distractor (círculos, rayas, partículas) con inclinación de cámara. Probar el APK real encontró un bug de verdad: la inclinación movía toda la pantalla, HUD incluido, en vez de solo el fondo — arreglado moviendo useCameraTilt de GameScreen a DistractionBackground para que solo esa capa rote. La segunda, por separado: rediseñé toda la identidad visual con un sistema de diseño orgánico de madera y juguete, con tipografía Fredoka/Nunito, reemplazando el look genérico que tenía antes.',
+        project: 'stack-rush',
+      },
+      {
+        date: 'Dec 2026',
         title: 'FinanceOS — confirmación de correo obligatoria y un "eliminar mi cuenta" de verdad',
         summary:
           'Cerré el último hueco de auth en FinanceOS: ahora la confirmación de correo es obligatoria antes de poder iniciar sesión, más un flujo real de olvidé/recuperar contraseña (antes no había forma de volver a entrar si se te olvidaba). También lancé el borrado real de cuenta — no una bandera suave, sino un borrado permanente con reautenticación que dispara un correo de confirmación vía pg_net y Supabase Vault, para dejar rastro incluso después de que la cuenta ya no existe. Las plantillas de correo pasaron de íconos SVG inline a PNG tras descubrir que Outlook descarta el SVG inline en silencio, y de paso se arregló un bug de layout en el perfil (columnas desbalanceadas al agregar los campos nuevos). El SMTP corre en el dominio sandbox de Resend por ahora, que solo entrega al único correo registrado en la cuenta de Resend — un dominio propio de envío es el próximo paso.',
